@@ -1,0 +1,389 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Public Gen Z creator profile without PII.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "username": { "type": "string" },
+        "handle": { "type": "string" },
+        "bio": { "type": "string" },
+        "mood": { "type": "string" },
+        "moodEmoji": { "type": "string" },
+        "themeId": { "type": "string", "enum": ["NEON_OBSIDIAN", "ELECTRIC_CYBER", "VAPOR_ROSE", "AURORA_MINT"] },
+        "avatarKey": { "type": "string" },
+        "photoUrl": { "type": "string" },
+        "discoverable": { "type": "boolean" },
+        "followersCount": { "type": "integer" },
+        "followingCount": { "type": "integer" },
+        "streakCount": { "type": "integer" },
+        "favoriteSigns": { "type": "array" },
+        "badges": { "type": "array" },
+        "creatorStatus": { "type": "string" },
+        "auraPoints": { "type": "integer" },
+        "auraTier": { "type": "string" },
+        "gamesWon": { "type": "integer" },
+        "gamesLost": { "type": "integer" },
+        "timeSpentMinutes": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "username", "handle", "discoverable", "createdAt", "updatedAt"]
+    },
+    "UserSettings": {
+      "title": "UserSettings",
+      "description": "Private user account PII and privacy settings.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "email": { "type": "string" },
+        "privateAccount": { "type": "boolean" },
+        "darkTheme": { "type": "boolean" },
+        "showActivityStatus": { "type": "boolean" },
+        "disappearingDefault": { "type": "boolean" },
+        "notificationsEnabled": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "privateAccount", "darkTheme", "showActivityStatus", "disappearingDefault", "notificationsEnabled", "createdAt", "updatedAt"]
+    },
+    "Post": {
+      "title": "Post",
+      "description": "Social feed post or short-form vertical reel.",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "authorHandle": { "type": "string" },
+        "authorAvatarKey": { "type": "string" },
+        "authorPhotoUrl": { "type": "string" },
+        "caption": { "type": "string" },
+        "mediaType": { "type": "string", "enum": ["PHOTO", "REEL", "TEXT", "SIGN_DROP"] },
+        "imageKey": { "type": "string" },
+        "mediaUri": { "type": "string" },
+        "filterName": { "type": "string" },
+        "soundTitle": { "type": "string" },
+        "tags": { "type": "array" },
+        "visibility": { "type": "string", "enum": ["PUBLIC", "CLOSE_FRIENDS"] },
+        "totalReactions": { "type": "integer" },
+        "commentsCount": { "type": "integer" },
+        "topSignGlyph": { "type": "string" },
+        "topSignName": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorId", "authorName", "authorHandle", "caption", "mediaType", "visibility", "totalReactions", "commentsCount", "createdAt", "updatedAt"]
+    },
+    "PostReaction": {
+      "title": "PostReaction",
+      "description": "Gen Z VibeSign reaction on a post or reel.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "postId": { "type": "string" },
+        "signId": { "type": "string" },
+        "signName": { "type": "string" },
+        "signGlyph": { "type": "string" },
+        "category": { "type": "string" },
+        "visibility": { "type": "string", "enum": ["PUBLIC", "CLOSE_FRIENDS"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "postId", "signId", "signName", "signGlyph", "category", "visibility", "createdAt", "updatedAt"]
+    },
+    "PostComment": {
+      "title": "PostComment",
+      "description": "Comment with optional attached VibeSign reaction.",
+      "type": "object",
+      "properties": {
+        "postId": { "type": "string" },
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "authorHandle": { "type": "string" },
+        "text": { "type": "string" },
+        "signId": { "type": "string" },
+        "signGlyph": { "type": "string" },
+        "visibility": { "type": "string", "enum": ["PUBLIC", "CLOSE_FRIENDS"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["postId", "authorId", "authorName", "authorHandle", "text", "visibility", "createdAt", "updatedAt"]
+    },
+    "Story": {
+      "title": "Story",
+      "description": "24-hour disappearing photo/filter story.",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "authorHandle": { "type": "string" },
+        "authorAvatarKey": { "type": "string" },
+        "caption": { "type": "string" },
+        "imageKey": { "type": "string" },
+        "mediaUri": { "type": "string" },
+        "filterName": { "type": "string" },
+        "visibility": { "type": "string", "enum": ["PUBLIC", "CLOSE_FRIENDS"] },
+        "signPromptGlyph": { "type": "string" },
+        "viewCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorId", "authorName", "authorHandle", "caption", "visibility", "viewCount", "createdAt", "updatedAt"]
+    },
+    "CustomSign": {
+      "title": "CustomSign",
+      "description": "User-created custom Gen Z reaction sign.",
+      "type": "object",
+      "properties": {
+        "creatorId": { "type": "string" },
+        "creatorName": { "type": "string" },
+        "name": { "type": "string" },
+        "slangMeaning": { "type": "string" },
+        "category": { "type": "string" },
+        "gestureGlyph": { "type": "string" },
+        "auraSymbol": { "type": "string" },
+        "motionStyle": { "type": "string", "enum": ["PULSE", "ORBIT", "BURST", "WAVE"] },
+        "accentHex": { "type": "string" },
+        "usageCount": { "type": "integer" },
+        "visibility": { "type": "string", "enum": ["PUBLIC", "PRIVATE"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["creatorId", "creatorName", "name", "slangMeaning", "category", "gestureGlyph", "motionStyle", "accentHex", "usageCount", "visibility", "createdAt", "updatedAt"]
+    },
+    "ChatThread": {
+      "title": "ChatThread",
+      "description": "Private DM or Group Squad chat thread.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "chatType": { "type": "string", "enum": ["DIRECT", "GROUP"] },
+        "ownerId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "themeId": { "type": "string", "enum": ["NEON_PURPLE", "CYBER_BLUE", "PINK_GLOW", "OBSIDIAN"] },
+        "streakCount": { "type": "integer" },
+        "disappearingHours": { "type": "integer" },
+        "lastMessageText": { "type": "string" },
+        "lastMessageSignGlyph": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "chatType", "ownerId", "memberUids", "themeId", "streakCount", "disappearingHours", "lastMessageText", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Message inside a private or group chat with denormalized memberUids.",
+      "type": "object",
+      "properties": {
+        "chatId": { "type": "string" },
+        "senderId": { "type": "string" },
+        "senderName": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "messageType": { "type": "string", "enum": ["TEXT", "SIGN_BURST", "VOICE_NOTE", "SNAP_DROP"] },
+        "text": { "type": "string" },
+        "signId": { "type": "string" },
+        "signGlyph": { "type": "string" },
+        "signName": { "type": "string" },
+        "voiceDurationSec": { "type": "integer" },
+        "reactionGlyph": { "type": "string" },
+        "ephemeral": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["chatId", "senderId", "senderName", "memberUids", "messageType", "text", "ephemeral", "createdAt", "updatedAt"]
+    },
+    "SavedPostRef": {
+      "title": "SavedPostRef",
+      "description": "Bookmarked post reference stored under a user's savedPosts subcollection.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "postId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "caption": { "type": "string" },
+        "imageKey": { "type": "string" },
+        "mediaType": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "postId", "authorName", "caption", "mediaType", "createdAt"]
+    },
+    "FollowRef": {
+      "title": "FollowRef",
+      "description": "Followed creator reference stored under a user's following subcollection.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "targetUserId": { "type": "string" },
+        "targetName": { "type": "string" },
+        "targetHandle": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "targetUserId", "targetName", "targetHandle", "createdAt"]
+    },
+    "ActivityNotification": {
+      "title": "ActivityNotification",
+      "description": "User activity notification.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "body": { "type": "string" },
+        "category": { "type": "string", "enum": ["REACTION", "COMMENT", "STREAK", "FOLLOW"] },
+        "signGlyph": { "type": "string" },
+        "readFlag": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "body", "category", "readFlag", "createdAt", "updatedAt"]
+    },
+    "VentPost": {
+      "title": "VentPost",
+      "description": "Gen Z slang talking and frustration relief post.",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string" },
+        "displayAlias": { "type": "string" },
+        "anonymousMode": { "type": "boolean" },
+        "slangPrompt": { "type": "string" },
+        "moodLevel": { "type": "string", "enum": ["LOWKEY", "SPICY", "CRASH_OUT", "CHILL_NOW"] },
+        "text": { "type": "string" },
+        "signGlyph": { "type": "string" },
+        "relatableCount": { "type": "integer" },
+        "supportCount": { "type": "integer" },
+        "visibility": { "type": "string", "enum": ["PUBLIC"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorId", "displayAlias", "anonymousMode", "slangPrompt", "moodLevel", "text", "relatableCount", "supportCount", "visibility", "createdAt", "updatedAt"]
+    },
+    "CommunityChannel": {
+      "title": "CommunityChannel",
+      "description": "Discord-style community server text or voice channel.",
+      "type": "object",
+      "properties": {
+        "serverName": { "type": "string" },
+        "channelName": { "type": "string" },
+        "topic": { "type": "string" },
+        "channelKind": { "type": "string", "enum": ["TEXT", "VOICE"] },
+        "activeVoiceCount": { "type": "integer" },
+        "creatorId": { "type": "string" },
+        "visibility": { "type": "string", "enum": ["PUBLIC"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["serverName", "channelName", "topic", "channelKind", "activeVoiceCount", "creatorId", "visibility", "createdAt", "updatedAt"]
+    },
+    "ChannelMessage": {
+      "title": "ChannelMessage",
+      "description": "Message inside a Discord-style community channel.",
+      "type": "object",
+      "properties": {
+        "channelId": { "type": "string" },
+        "senderId": { "type": "string" },
+        "senderName": { "type": "string" },
+        "senderHandle": { "type": "string" },
+        "roleTag": { "type": "string" },
+        "text": { "type": "string" },
+        "signGlyph": { "type": "string" },
+        "reactionCount": { "type": "integer" },
+        "visibility": { "type": "string", "enum": ["PUBLIC"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["channelId", "senderId", "senderName", "senderHandle", "roleTag", "text", "reactionCount", "visibility", "createdAt", "updatedAt"]
+    },
+    "GameRoom": {
+      "title": "GameRoom",
+      "description": "Gen Z & Alpha squad game level and Aura challenge room.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "hostId": { "type": "string" },
+        "hostName": { "type": "string" },
+        "gameType": { "type": "string", "enum": ["SIGN_MATCH", "VIBE_OR_CAP", "AURA_REFLEX"] },
+        "levelNumber": { "type": "integer" },
+        "stakeAura": { "type": "integer" },
+        "status": { "type": "string", "enum": ["OPEN", "ACTIVE", "FINISHED"] },
+        "participantUids": { "type": "array" },
+        "participantNames": { "type": "array" },
+        "hostScore": { "type": "integer" },
+        "challengerId": { "type": "string" },
+        "challengerName": { "type": "string" },
+        "challengerScore": { "type": "integer" },
+        "winnerId": { "type": "string" },
+        "winnerName": { "type": "string" },
+        "visibility": { "type": "string", "enum": ["PUBLIC"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "hostId", "hostName", "gameType", "levelNumber", "stakeAura", "status", "participantUids", "participantNames", "hostScore", "challengerScore", "visibility", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Public Gen Z creator profiles."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserSettings" },
+      "description": "Owner-only private settings and PII."
+    },
+    "/users/{userId}/savedPosts/{postId}": {
+      "schema": { "$ref": "#/entities/SavedPostRef" },
+      "description": "User saved/bookmarked posts."
+    },
+    "/users/{userId}/following/{targetUserId}": {
+      "schema": { "$ref": "#/entities/FollowRef" },
+      "description": "User followed creators."
+    },
+    "/users/{userId}/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/ActivityNotification" },
+      "description": "User activity notifications."
+    },
+    "/posts/{postId}": {
+      "schema": { "$ref": "#/entities/Post" },
+      "description": "Social feed posts and short-form reels."
+    },
+    "/posts/{postId}/reactions/{reactionUserId}": {
+      "schema": { "$ref": "#/entities/PostReaction" },
+      "description": "Per-user VibeSign reaction on a post."
+    },
+    "/posts/{postId}/comments/{commentId}": {
+      "schema": { "$ref": "#/entities/PostComment" },
+      "description": "Comments on a post."
+    },
+    "/stories/{storyId}": {
+      "schema": { "$ref": "#/entities/Story" },
+      "description": "24-hour disappearing stories."
+    },
+    "/customSigns/{signId}": {
+      "schema": { "$ref": "#/entities/CustomSign" },
+      "description": "User-created Gen Z custom reaction signs."
+    },
+    "/chats/{chatId}": {
+      "schema": { "$ref": "#/entities/ChatThread" },
+      "description": "Private and group chat threads."
+    },
+    "/chats/{chatId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Messages within a chat thread."
+    },
+    "/ventPosts/{ventId}": {
+      "schema": { "$ref": "#/entities/VentPost" },
+      "description": "Gen Z slang frustration relief posts."
+    },
+    "/communityChannels/{channelId}": {
+      "schema": { "$ref": "#/entities/CommunityChannel" },
+      "description": "Discord-style server channels."
+    },
+    "/communityChannels/{channelId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChannelMessage" },
+      "description": "Messages inside Discord-style server channels."
+    },
+    "/gameRooms/{roomId}": {
+      "schema": { "$ref": "#/entities/GameRoom" },
+      "description": "Public Gen Z squad game and Aura challenge rooms."
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Aura",
+  "description": "Next-generation Gen Z & Gen Alpha social platform with kinetic hand-gesture reactions, vent lounge, squad servers, reels, and quick snaps.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
